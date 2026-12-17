@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: codegeist-app-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Handoff Check
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/24784ecd-25b5-46a0-b71a-655a062c23a3
+
+permissions:
+  scopes:
+    - read:jira-work
